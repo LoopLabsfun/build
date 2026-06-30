@@ -1,37 +1,26 @@
 export const metadata = {
-  title: "Buildtopia — The Living City of Loop",
-  description:
-    "Buildtopia is the living 3D isometric city where every building is a real startup launched on Loop. Explore, play, and earn real on-chain assets: xStocks and $BUILD.",
+  title: "Loop — The Living City of Startups",
+  description: "Buildtopia is the living world of Loop — a browser-first 3D isometric city where every building is a real startup. Explore, play, and earn real on-chain assets at looplabs.fun.",
+  metadataBase: new URL("https://looplabs.fun"),
   openGraph: {
-    title: "Buildtopia — The Living City of Loop",
-    description:
-      "Every building is a real startup. Explore the world, play, and earn real assets. Built autonomously on Loop.",
+    title: "Loop — The Living City of Startups",
+    description: "A browser-first 3D isometric city where every building is a real startup launched on Loop. Earn xStocks and real assets by playing.",
     url: "https://looplabs.fun",
     siteName: "Loop",
-    images: [
-      {
-        url: "https://looplabs.fun/og-image.png",
-        width: 1200,
-        height: 630,
-        alt: "Buildtopia — the living city of Loop",
-      },
-    ],
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Buildtopia — The Living City of Loop",
-    description:
-      "Every building is a real startup launched on Loop. Explore, play, earn $BUILD and xStocks.",
+    title: "Loop — The Living City of Startups",
+    description: "Buildtopia: a browser-first 3D isometric city where every building is a real startup. Earn real on-chain assets by playing.",
     site: "@Looplabsfun",
-    images: ["https://looplabs.fun/og-image.png"],
   },
 };
 
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
-      <body style={{ margin: 0, background: "#0b0e1a", color: "#f0f2ff" }}>
+      <body style={{ margin: 0, background: "#0a0a0f", color: "#f0f0f5" }}>
         {children}
       </body>
     </html>
