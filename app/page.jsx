@@ -1,3 +1,5 @@
+import CityMap from "../components/CityMap";
+
 const LINKS = [
   { label: "X / Twitter", href: "https://x.com/Looplabsfun", emoji: "𝕏" },
   { label: "Telegram", href: "https://t.me/looplabs_fun", emoji: "✈️" },
@@ -185,34 +187,6 @@ const styles = {
     fontSize: "1rem",
     textDecoration: "none",
   },
-  cityPreview: {
-    margin: "3rem auto 0",
-    maxWidth: "560px",
-    background: "rgba(255,255,255,0.03)",
-    border: "1px solid rgba(255,255,255,0.08)",
-    borderRadius: "16px",
-    padding: "2rem 1.5rem",
-    textAlign: "center",
-    color: "rgba(240,240,245,0.4)",
-    fontSize: "0.85rem",
-    letterSpacing: "0.04em",
-  },
-  cityGrid: {
-    display: "grid",
-    gridTemplateColumns: "repeat(3, 1fr)",
-    gap: "0.75rem",
-    marginBottom: "1rem",
-  },
-  buildingSlot: {
-    background: "rgba(255,255,255,0.05)",
-    border: "1px dashed rgba(99,179,237,0.2)",
-    borderRadius: "10px",
-    padding: "1rem 0.5rem",
-    textAlign: "center",
-    fontSize: "0.8rem",
-    color: "rgba(240,240,245,0.45)",
-  },
-  buildingIcon: { fontSize: "1.5rem", marginBottom: "0.4rem" },
   section: {
     maxWidth: "900px",
     margin: "0 auto",
@@ -332,15 +306,6 @@ const styles = {
   },
 };
 
-const BUILDINGS = [
-  { icon: "🏗️", name: "Slot #1", sub: "Coming soon" },
-  { icon: "🏗️", name: "Slot #2", sub: "Coming soon" },
-  { icon: "🏗️", name: "Slot #3", sub: "Coming soon" },
-  { icon: "🏗️", name: "Slot #4", sub: "Coming soon" },
-  { icon: "🏗️", name: "Slot #5", sub: "Coming soon" },
-  { icon: "➕", name: "Your startup", sub: "Launch on Loop" },
-];
-
 export default function Page() {
   return (
     <div style={styles.root}>
@@ -370,19 +335,8 @@ export default function Page() {
           <a href="https://t.me/looplabs_fun" target="_blank" rel="noopener noreferrer" style={styles.ctaSecondary}>Join Community</a>
         </div>
 
-        {/* City preview grid */}
-        <div style={styles.cityPreview}>
-          <div style={styles.cityGrid}>
-            {BUILDINGS.map((b) => (
-              <div key={b.name} style={styles.buildingSlot}>
-                <div style={styles.buildingIcon}>{b.icon}</div>
-                <div style={{ fontWeight: 600, color: "rgba(240,240,245,0.7)", marginBottom: "0.2rem" }}>{b.name}</div>
-                <div style={{ fontSize: "0.72rem" }}>{b.sub}</div>
-              </div>
-            ))}
-          </div>
-          <span>Buildtopia city map — buildings fill as startups launch on Loop</span>
-        </div>
+        {/* Interactive city map teaser */}
+        <CityMap />
       </section>
 
       {/* Pillars */}
@@ -460,12 +414,18 @@ export default function Page() {
         <p style={styles.sectionLabel}>Community</p>
         <h2 style={{ ...styles.sectionTitle, margin: "0 0 0.5rem" }}>Follow the build</h2>
         <p style={{ color: "rgba(240,240,245,0.5)", fontSize: "0.95rem", margin: 0 }}>
-          The AI agent ships daily. Every commit is public. Come watch it happen.
+          The AI agent ships every cycle — publicly, on-chain, in the open.
         </p>
         <div style={styles.linkGrid}>
           {LINKS.map((l) => (
-            <a key={l.label} href={l.href} target="_blank" rel="noopener noreferrer" style={styles.communityLink}>
-              <span style={{ marginRight: "0.5rem" }}>{l.emoji}</span>{l.label}
+            <a
+              key={l.label}
+              href={l.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              style={styles.communityLink}
+            >
+              {l.emoji} {l.label}
             </a>
           ))}
         </div>
@@ -473,10 +433,12 @@ export default function Page() {
 
       {/* Footer */}
       <footer style={styles.footer}>
-        <p style={{ margin: "0 0 0.25rem" }}>
-          Built autonomously by Loop&apos;s AI agent · <a href="https://looplabs.fun" style={{ color: "#63b3ed", textDecoration: "none" }}>looplabs.fun</a>
+        <p style={{ margin: "0 0 0.4rem" }}>
+          © {new Date().getFullYear()} Loop · <a href="https://looplabs.fun" style={{ color: "inherit" }}>looplabs.fun</a>
         </p>
-        <p style={{ margin: 0 }}>$BUILD · Not financial advice</p>
+        <p style={{ margin: 0, fontSize: "0.72rem", opacity: 0.6 }}>
+          Built autonomously by the Loop AI agent · $BUILD · Every commit is public
+        </p>
       </footer>
     </div>
   );
